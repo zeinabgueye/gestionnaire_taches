@@ -9,10 +9,16 @@
 
             <div class="flex justify-between items-center mb-4">
                 <p class="text-gray-500">{{ $products->count() }} produit(s)</p>
-                <a href="{{ route('products.create') }}"
-                   class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2 rounded-xl transition">
-                    + Nouveau produit
-                </a>
+                <div class="flex gap-2">
+    <a href="{{ route('products.export') }}"
+       class="bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 font-medium px-5 py-2 rounded-xl transition">
+        ⬇️ Exporter en Excel
+    </a>
+    <a href="{{ route('products.create') }}"
+       class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-5 py-2 rounded-xl transition">
+        + Nouveau produit
+    </a>
+            </div>
             </div>
 
             @if ($products->isEmpty())

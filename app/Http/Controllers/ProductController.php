@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Exports\ProductsExport;
+use Maatwebsite\Excel\Facades\Excel;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
@@ -20,6 +21,11 @@ class ProductController extends Controller
     {
         $categories = Category::orderBy('nom')->get();
         return view('products.create', compact('categories'));
+    }
+
+    public function export()
+    {
+        return Excel::download(new ProductsExport, 'produits.xlsx');
     }
 
     public function store(Request $request)
